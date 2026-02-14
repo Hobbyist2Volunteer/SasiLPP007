@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>แผนการจัดการเรียนรู้ (ฉบับเต็ม) : ตรรกวิบัติและปริทรรศน์เบื้องต้น</title>
+  <style>
+    :root{
+      --bg1:#06160f;
+      --bg2:#0a2418;
+      --bg3:#0f3a26;
+      --card:#0b1f15cc;
+      --card2:#0c261ae6;
+      --line:#1e6b46;
+      --text:#eafff4;
+      --muted:#b7e8d2;
+      --accent:#ffd84d;
+      --accent2:#6dffcf;
+      --danger:#ff6b6b;
+      --shadow: 0 18px 45px rgba(0,0,0,.35);
+      --radius: 18px;
+      --radius2: 14px;
+      --max: 1120px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Thai", "TH Sarabun New", sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 10% 10%, rgba(109,255,207,.22), transparent 60%),
+        radial-gradient(900px 500px at 85% 20%, rgba(255,216,77,.18), transparent 60%),
+        radial-gradient(900px 600px at 70% 85%, rgba(34,197,94,.20), transparent 55%),
+        linear-gradient(135deg, var(--bg1), var(--bg2) 45%, var(--bg3));
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+    .glow{
+      position:fixed; inset:-40vh -30vw auto auto;
+      width:70vw; height:70vh;
+      background: radial-gradient(circle at 30% 30%, rgba(109,255,207,.26), transparent 55%),
+                  radial-gradient(circle at 70% 60%, rgba(255,216,77,.16), transparent 55%);
+      filter: blur(30px);
+      opacity:.7;
+      pointer-events:none;
+      animation: drift 14s ease-in-out infinite alternate;
+    }
+    @keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-5vw,4vh,0)}}
+
+    header{
+      padding: 46px 18px 18px;
+    }
+    .wrap{max-width:var(--max); margin:0 auto;}
+
+    .hero{
+      border:1px solid rgba(109,255,207,.22);
+      background: linear-gradient(180deg, rgba(9,38,26,.88), rgba(6,22,15,.68));
+      box-shadow: var(--shadow);
+      border-radius: calc(var(--radius) + 8px);
+      padding: 28px 22px;
+      position: relative;
+      overflow:hidden;
+    }
+    .hero:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: linear-gradient(120deg, rgba(109,255,207,.22), rgba(255,216,77,.14), rgba(34,197,94,.18));
+      opacity:.35;
+      filter: blur(26px);
+      pointer-events:none;
+    }
+    .hero > *{position:relative}
+
+    h1{
+      margin:0 0 10px;
+      font-size: clamp(1.6rem, 3.6vw, 2.8rem);
+      letter-spacing: .2px;
+      line-height:1.12;
+      color: var(--accent);
+      text-shadow: 0 2px 0 rgba(0,0,0,.25);
+    }
+    .subtitle{
+      margin:0;
+      font-size: clamp(1.05rem, 2.1vw, 1.35rem);
+      color: var(--text);
+      opacity:.96;
+    }
+    .badges{display:flex; flex-wrap:wrap; gap:10px; margin-top:16px}
+    .badge{
+      padding: 9px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,216,77,.32);
+      background: rgba(10,36,24,.55);
+      color: var(--text);
+      font-weight: 700;
+      letter-spacing:.2px;
+      font-size: .95rem;
+    }
+    .badge span{color:var(--accent2)}
+
+    main{padding: 10px 18px 52px;}
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 16px;
+    }
+    @media (min-width: 980px){
+      .grid{grid-template-columns: 1.1fr .9fr; align-items:start;}
+    }
+
+    section.card{
+      border: 1px solid rgba(109,255,207,.18);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(11,31,21,.78), rgba(6,22,15,.62));
+      box-shadow: var(--shadow);
+      padding: 18px 16px;
+    }
+
+    h2{
+      margin: 0 0 10px;
+      font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+      color: var(--accent);
+    }
+    h3{
+      margin: 16px 0 10px;
+      font-size: 1.18rem;
+      color: var(--accent2);
+    }
+    p{margin: 10px 0; color: var(--text); opacity:.97; font-size: 1.02rem; line-height:1.6}
+    ul{margin: 10px 0 0 20px; padding:0}
+    li{margin: 7px 0; color: var(--text); opacity:.97; line-height:1.55}
+
+    .kpi{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    @media (min-width: 720px){
+      .kpi{grid-template-columns: repeat(4, minmax(0,1fr));}
+    }
+    .pill{
+      border-radius: var(--radius2);
+      border: 1px solid rgba(255,216,77,.28);
+      background: rgba(12,38,26,.55);
+      padding: 12px 12px;
+      min-height: 74px;
+    }
+    .pill .t{font-size:.92rem; color: var(--muted); margin-bottom:6px; font-weight:700}
+    .pill .v{font-size:1.06rem; color: var(--text); font-weight:900}
+
+    .links{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:10px;
+      margin-top: 10px;
+    }
+    @media (min-width: 720px){
+      .links{grid-template-columns: 1fr 1fr;}
+    }
+    a{color: var(--accent); text-decoration: none; font-weight: 800}
+    a:hover{text-decoration: underline}
+    .linkcard{
+      border-radius: var(--radius2);
+      border: 1px solid rgba(109,255,207,.22);
+      background: rgba(10,36,24,.55);
+      padding: 12px 12px;
+    }
+    .linkcard .name{font-weight: 900; color: var(--text); font-size: 1.03rem}
+    .linkcard .desc{color: var(--muted); margin-top:6px; font-size:.95rem; line-height:1.45}
+
+    details{
+      border: 1px solid rgba(255,216,77,.22);
+      border-radius: var(--radius2);
+      background: rgba(8,28,19,.55);
+      padding: 10px 12px;
+      margin: 10px 0;
+    }
+    summary{
+      cursor:pointer;
+      list-style:none;
+      font-weight: 900;
+      color: var(--accent);
+      font-size: 1.08rem;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+    }
+    summary::-webkit-details-marker{display:none}
+    summary:after{
+      content:"＋";
+      flex:0 0 auto;
+      font-size: 1.2rem;
+      color: var(--accent2);
+      opacity:.95;
+    }
+    details[open] summary:after{content:"−"}
+
+    table{
+      width:100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      overflow:hidden;
+      border-radius: var(--radius2);
+      border: 1px solid rgba(109,255,207,.18);
+      background: rgba(10,36,24,.45);
+    }
+    th, td{
+      padding: 12px 12px;
+      vertical-align: top;
+      border-bottom: 1px solid rgba(109,255,207,.12);
+      line-height: 1.45;
+    }
+    th{
+      text-align:left;
+      color: var(--accent);
+      font-size: 1.02rem;
+      background: rgba(6,22,15,.55);
+    }
+    td{color: var(--text)}
+    .small{font-size:.96rem; color: var(--muted)}
+
+    footer{
+      padding: 22px 18px 42px;
+      color: var(--muted);
+      text-align:center;
+    }
+    .note{color: var(--muted); font-size:.98rem}
+    .hr{height:1px; background: rgba(109,255,207,.14); margin: 14px 0;}
+    .tag{display:inline-block; padding: 3px 10px; border-radius:999px; border:1px solid rgba(255,216,77,.28); background: rgba(255,216,77,.08); color: var(--accent); font-weight:900; font-size:.9rem}
+  </style>
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+
+  <header>
+    <div class="wrap">
+      <div class="hero">
+        <h1>แผนการจัดการเรียนรู้ (ฉบับเต็ม) : ตรรกวิบัติ (Logical Fallacies) และปริทรรศน์ (Paradox)</h1>
+        <p class="subtitle">ใช้เป็น “ร่างแผน” สำหรับปี/เทอมถัดไปได้ทันที (ไม่ใส่วันที่/จำนวนชั่วโมง) — จัดกิจกรรมตามแกน PBL + ขั้นตอนการสอน 5 ขั้น</p>
+        <div class="badges">
+          <div class="badge">กลุ่มสาระ: <span>คณิตศาสตร์ (ตรรกศาสตร์)</span></div>
+          <div class="badge">ระดับชั้น: <span>ม.4 (และผู้สนใจ)</span></div>
+          <div class="badge">แกนทักษะ: <span>คิดวิเคราะห์/วิจารณญาณ</span></div>
+          <div class="badge">ธีม: <span>ภูมิคุ้มกันข่าวปลอม</span></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+
+      <section class="card">
+        <h2>สรุปภาพรวมแบบเร็ว</h2>
+        <div class="kpi">
+          <div class="pill"><div class="t">เป้าหมาย</div><div class="v">แยก “ตรรกวิบัติ” vs “ปริทรรศน์”</div></div>
+          <div class="pill"><div class="t">ผลลัพธ์</div><div class="v">จับผิดเหตุผลผิด + อธิบายย้อนแย้งได้</div></div>
+          <div class="pill"><div class="t">รูปแบบ</div><div class="v">PBL + อภิปราย/โต้วาที + เทคโนโลยี</div></div>
+          <div class="pill"><div class="t">เกณฑ์ผ่าน</div><div class="v">≥ 60% + พฤติกรรมระดับดี</div></div>
+        </div>
+        <p class="note">แนวคิดสำคัญ: “ตรรกวิบัติ” คือเหตุผลที่ดูเหมือนถูกแต่จริง ๆ ไม่สมเหตุสมผล ส่วน “ปริทรรศน์” คือข้อความ/สถานการณ์ที่ดูย้อนแย้ง แต่อาจชี้ปัญหาของระบบความคิดหรือเงื่อนไขที่ตั้งไว้</p>
+      </section>
+
+      <div class="grid">
+
+        <section class="card">
+          <h2>1) มาตรฐาน/ตัวชี้วัด + สาระสำคัญ</h2>
+          <details open>
+            <summary>มาตรฐานและตัวชี้วัด</summary>
+            <ul>
+              <li>มาตรฐาน ค 1.1 เข้าใจและใช้กระบวนการทางคณิตศาสตร์ในการให้เหตุผล การสื่อสาร การสรุปผล และการแก้ปัญหา</li>
+              <li>ค 1.1 ม.4/1 อธิบายและใช้เหตุผลทางคณิตศาสตร์ในการตัดสินใจและแก้ปัญหา</li>
+              <li>ค 1.1 ม.4/2 ตรวจสอบความสมเหตุสมผลของการอ้างเหตุผล และแยกแยะการให้เหตุผลที่ถูกต้อง/ไม่ถูกต้อง</li>
+            </ul>
+            <p class="small">อ้างอิงจากแผน PBL ในไฟล์รวมแผนฯ</p>
+          </details>
+
+          <details>
+            <summary>คำถามสำคัญ (Essential Questions)</summary>
+            <ul>
+              <li>ทำไม “ฟังดูน่าเชื่อถือ” อาจผิดสิ้นเชิง? และทำไม “ฟังดูย้อนแย้ง” อาจช่วยเปิดมุมคิด?</li>
+              <li>เราจะแยกเหตุผลที่ถูกต้อง/ตรรกวิบัติ/ปริทรรศน์ ได้อย่างไร?</li>
+              <li>ถ้าไม่รู้จักตรรกวิบัติ จะกระทบการตัดสินใจในชีวิตจริงอย่างไร?</li>
+            </ul>
+          </details>
+
+          <details>
+            <summary>จุดประสงค์การเรียนรู้ (K-P-A)</summary>
+            <ul>
+              <li><b>K (ความรู้)</b>: อธิบายความหมาย ความแตกต่าง ประเภท และตัวอย่างของตรรกวิบัติ/ปริทรรศน์</li>
+              <li><b>P (กระบวนการ)</b>: วิเคราะห์เหตุผลจากข่าว/โฆษณา/สถานการณ์ และโต้แย้งอย่างมีระบบ</li>
+              <li><b>A (เจตคติ)</b>: รอบคอบต่อข้อมูลข่าวสาร กล้าแสดงความคิดเห็นด้วยเมตตาและเคารพผู้อื่น</li>
+            </ul>
+          </details>
+
+          <div class="hr"></div>
+          <p class="note">เนื้อหาและลำดับกิจกรรมในหน้านี้ “ยึดโครง” จากแผน PBL เรื่องตรรกวิบัติและปริทรรศน์ และผนวก “ขั้นตอนการสอน 5 ขั้น” (ประเมินก่อนสอน → นำ → สอน → สรุป → ประเมินหลังสอน)</p>
+        </section>
+
+        <section class="card">
+          <h2>2) ลิงก์สื่อ/ควิซ/เกม (ครบชุด)</h2>
+          <p>แนะนำให้เปิดเป็น “ศูนย์รวม” เวลาสอนหรือให้นักเรียนทบทวนเอง</p>
+          <div class="links">
+            <div class="linkcard">
+              <div class="name">🎬 YouTube: พระมหินทเถระทดสอบเชาวน์ปัญญาพระเจ้าเทวานัมปิยติสสะ</div>
+              <div class="desc"><a href="https://youtu.be/gKFikrN0lv4" target="_blank" rel="noopener">https://youtu.be/gKFikrN0lv4</a><br><span class="small">ใช้ใน “ขั้นนำเข้าสู่บทเรียน” เพื่อกระตุ้นความสนใจ + ตั้งคำถาม</span></div>
+            </div>
+            <div class="linkcard">
+              <div class="name">🎞️ คลิป/เรื่องเล่า (bit.ly) + PADLET</div>
+              <div class="desc"><a href="https://bit.ly/4pOkLhJ" target="_blank" rel="noopener">https://bit.ly/4pOkLhJ</a><br><a href="https://padlet.com/maidet5/padlet-6t6pc2mtpjt76zrr/wish/1xkVaqGAvOggZl0e" target="_blank" rel="noopener">PADLET</a></div>
+            </div>
+
+            <div class="linkcard">
+              <div class="name">🖥️ Slide: ตรรกวิบัติ</div>
+              <div class="desc"><a href="https://sasipan001.my.canva.site/fallacy-learning-presentation" target="_blank" rel="noopener">Canva Site</a></div>
+            </div>
+            <div class="linkcard">
+              <div class="name">🖥️ Slide: ปริทรรศน์</div>
+              <div class="desc"><a href="https://sasipan001.my.canva.site/v68122002" target="_blank" rel="noopener">Canva Site</a></div>
+            </div>
+
+            <div class="linkcard">
+              <div class="name">🛡️ Slide: ภูมิคุ้มกันทางปัญญา</div>
+              <div class="desc"><a href="https://sasipan001.my.canva.site/bxw0879ktamb381j" target="_blank" rel="noopener">Canva Site</a></div>
+            </div>
+            <div class="linkcard">
+              <div class="name">🕵️‍♂️ เพจรวมเว็บตรวจสอบข่าวปลอม</div>
+              <div class="desc"><a href="https://sasipan001.my.canva.site/bxvz9etwrh53y4qv" target="_blank" rel="noopener">Canva Site</a></div>
+            </div>
+
+            <div class="linkcard">
+              <div class="name">📝 Quiz ก่อนอภิปราย/โต้วาที</div>
+              <div class="desc"><a href="https://sasipan001.my.canva.site/logic-quiz68120801" target="_blank" rel="noopener">Canva Quiz</a></div>
+            </div>
+            <div class="linkcard">
+              <div class="name">📝 Quiz หลังอภิปราย/โต้วาที (ชุด A)</div>
+              <div class="desc"><a href="https://sansihub888.github.io/sasipandh/" target="_blank" rel="noopener">GitHub Pages</a></div>
+            </div>
+
+            <div class="linkcard">
+              <div class="name">📝 Quiz หลังอภิปราย/โต้วาที (ชุด B)</div>
+              <div class="desc"><a href="https://sansihub888.github.io/kru_nui_sasipandh_6805/" target="_blank" rel="noopener">GitHub Pages</a></div>
+            </div>
+            <div class="linkcard">
+              <div class="name">🎮 เกมทบทวน: Pac-Man ตรรกวิบัติ</div>
+              <div class="desc"><a href="https://sansihub888.github.io/kru_nui_sasipandh_game_pm004/" target="_blank" rel="noopener">GitHub Pages</a></div>
+            </div>
+          </div>
+          <p class="note">หมายเหตุ: ลิงก์ชุดนี้ยกมาจาก “สื่อและแหล่งการเรียนรู้” ในแผน PBL</p>
+        </section>
+
+      </div>
+
+      <section class="card">
+        <h2>3) ขั้นตอนการสอน 5 ขั้น (โครงสอนหลัก) + แทรก PBL</h2>
+        <p class="note">อ้างอิงขั้นตอนการสอน: <span class="tag">ประเมินก่อนสอน</span> → <span class="tag">ขั้นนำ</span> → <span class="tag">ขั้นสอน</span> → <span class="tag">สรุปบทเรียน</span> → <span class="tag">ประเมินหลังสอน</span></p>
+
+        <details open>
+          <summary>ขั้นที่ 1 — การประเมินก่อนสอน (Pre-Assessment)</summary>
+          <ul>
+            <li>ตรวจสอบความพร้อม/ความรู้เดิม: ถามเร็ว 3 คำถาม (ตรรกวิบัติคืออะไร? ปริทรรศน์คืออะไร? ต่างกันอย่างไร?)</li>
+            <li>ตั้งเกณฑ์ความสำเร็จชัดเจน: ผ่านความรู้/กิจกรรม ≥ 60%</li>
+          </ul>
+          <p class="small">แนวคิดเรื่อง “การประเมินก่อนสอน” และการวางแผน/ตรวจสอบความพร้อม อ้างอิงจากเอกสาร Teaching2 และขั้นตอนการสอน</p>
+        </details>
+
+        <details open>
+          <summary>ขั้นที่ 2 — ขั้นนำเข้าสู่บทเรียน (Engagement)</summary>
+          <ul>
+            <li>เปิดคลิป YouTube “พระมหินทเถระทดสอบเชาวน์ปัญญาพระเจ้าเทวานัมปิยติสสะ” เพื่อชี้ให้เห็นพลังของการตั้งคำถามและการใช้เหตุผล</li>
+            <li>ครูตั้งคำถามชวนคิด: “ถ้าคุณตอบผิด…ผิดเพราะอะไร? ข้อมูลไม่พอ? ตรรกะผิด? หรือคำถามซ่อนเงื่อนไข?”</li>
+            <li>ให้ผู้เรียนจับคู่ถาม–ตอบแบบ “ปริศนาต้นมะม่วง” (สั้น ๆ 2-3 นาที) เพื่อสร้างบรรยากาศ</li>
+          </ul>
+          <p class="small">แนวทาง “ใช้เกม/สถานการณ์สำคัญ/ระดมสมอง/ตั้งคำถาม” เป็นแกนของขั้นนำ ตามเอกสารขั้นตอนการสอน</p>
+        </details>
+
+        <details open>
+          <summary>ขั้นที่ 3 — ขั้นสอน (Core Learning) : PBL 5 ขั้น (ย่อ–ชัด)</summary>
+          <p><b>3.1 Problem Presentation</b> — ตั้งปัญหา: “ทำไมเราถึงหลงเชื่อเหตุผลผิดในข่าว/โฆษณา?”</p>
+          <p><b>3.2 Problem Analysis</b> — ให้ดูสไลด์ (ตรรกวิบัติ/ปริทรรศน์/ภูมิคุ้มกันทางปัญญา) แล้วชวนผู้เรียนยกตัวอย่างจากชีวิตจริง</p>
+          <p><b>3.3 Discussion & Debate</b> — อภิปราย/โต้วาทีญัตติ “มีความเพียร ดีกว่า มีปัญญา” โดย “จงใจใส่ตรรกวิบัติ” บางข้อเพื่อให้จับผิด</p>
+          <p><b>3.4 Inquiry with Technology</b> — ฝึกตรวจสอบข่าวปลอมด้วยเพจรวมเว็บตรวจสอบข่าวปลอม + ให้ยกแหล่งอ้างอิงประกอบ</p>
+          <p><b>3.5 Reflection</b> — ผู้เรียนสรุปว่า “ตรรกวิบัติแบบไหนที่เจอบ่อยที่สุด และจะแก้เกมยังไง?”</p>
+          <p class="small">รายละเอียดลิงก์/กิจกรรม PBL ทั้งหมดอ้างอิงจากแผน PBL ในไฟล์รวมแผนฯ</p>
+        </details>
+
+        <details>
+          <summary>ขั้นที่ 4 — การสรุปบทเรียน (Closure)</summary>
+          <ul>
+            <li>ครูสรุป “แผนที่จำง่าย” 2 ประโยค: (1) ตรรกวิบัติ = เหตุผลผิดที่ดูเหมือนถูก (2) ปริทรรศน์ = ย้อนแย้งที่บังคับให้เราตรวจเงื่อนไข/นิยาม</li>
+            <li>แจก “สูตรจับผิดเร็ว” 5 คำถาม: ใครพูด? หลักฐานคืออะไร? ข้ามขั้นไหม? สรุปเกินไหม? มีทางเลือกอื่นไหม?</li>
+          </ul>
+        </details>
+
+        <details>
+          <summary>ขั้นที่ 5 — การประเมินหลังสอน (Post-Assessment)</summary>
+          <ul>
+            <li>ทำ Quiz หลังอภิปราย/โต้วาที (ชุด A หรือ B) + เกม Pac-Man เพื่อทบทวน</li>
+            <li>ประเมินระหว่างสอนด้วยการสังเกต ถาม–ตอบรายบุคคล และใบงานวิเคราะห์เหตุผล</li>
+            <li>สรุปผล: ความรู้/ทักษะ ≥ 60% และพฤติกรรมการทำงานกลุ่มระดับ “ดี” ขึ้นไป</li>
+          </ul>
+        </details>
+      </section>
+
+      <section class="card">
+        <h2>4) เนื้อหาแกน: “ตรรกวิบัติ” (ประเภท + ตัวอย่างสั้น ๆ)</h2>
+
+        <details open>
+          <summary>4.1 แบ่งใหญ่ 2 กลุ่ม</summary>
+          <ul>
+            <li><b>ตรรกวิบัติตามแบบ (Formal Fallacy)</b>: โครงสร้างอนุมานผิด เช่น ยืนยันผล (Affirming the Consequent), ปฏิเสธเหตุ (Denying the Antecedent), ตัดกลางไม่ทั่วถึง (Undistributed Middle) ฯลฯ</li>
+            <li><b>ตรรกวิบัติไม่ตามแบบ (Informal Fallacy)</b>: เนื้อหา/ภาษา/อคติผิด เช่น โจมตีบุคคล, อ้างคนหมู่มาก, อ้างอารมณ์ ฯลฯ</li>
+          </ul>
+        </details>
+
+        <details>
+          <summary>4.2 Formal Fallacy (ตัวอย่างแบบจำ)</summary>
+          <ul>
+            <li><b>ยืนยันผล (Affirming the Consequent)</b>: ถ้า A ⇒ B, และ B จริง, จึงสรุปว่า A จริง (ผิด) — ตัวอย่าง: “ถ้าฝนตก ถนนเปียก; ถนนเปียก; ดังนั้นฝนตก”</li>
+            <li><b>ปฏิเสธเหตุ (Denying the Antecedent)</b>: ถ้า A ⇒ B, และไม่-A, จึงสรุปว่าไม่-B (ผิด)</li>
+            <li><b>ตัดกลางไม่ทั่วถึง (Undistributed Middle)</b>: ใช้ตัวกลาง (B) ที่ไม่ครอบคลุม ทำให้เชื่อม A กับ C แบบผิด ๆ</li>
+          </ul>
+        </details>
+
+        <details>
+          <summary>4.3 Informal Fallacy (รายการที่เจอบ่อย + ตัวอย่างสั้น)</summary>
+          <ul>
+            <li><b>Ad Hominem (โจมตีบุคคล)</b>: “อย่าไปฟังเขา เขาเคยโกหก” (โจมตีคนแทนเหตุผล)</li>
+            <li><b>Appeal to Authority (อ้างผู้มีอำนาจ)</b>: “ท่านผู้ใหญ่พูดเอง ต้องจริง”</li>
+            <li><b>Bandwagon (อ้างคนหมู่มาก)</b>: “คนส่วนใหญ่ทำแบบนี้ แปลว่าถูก”</li>
+            <li><b>Appeal to Emotion (อ้างอารมณ์)</b>: ทำให้กลัว/สงสาร/โกรธ เพื่อให้เชื่อ แทนที่จะให้หลักฐาน</li>
+            <li><b>Appeal to Ignorance (อ้างความไม่รู้)</b>: “พิสูจน์ว่าไม่จริงไม่ได้ แปลว่าจริง”</li>
+            <li><b>Straw Man (หุ่นฟาง)</b>: บิดคำพูดฝ่ายตรงข้ามให้อ่อน แล้วค่อยโจมตี</li>
+            <li><b>False Dilemma (บังคับเลือก 2 ทาง)</b>: “ถ้าไม่เห็นด้วยกับฉัน แปลว่าคุณเกลียดชาติ”</li>
+            <li><b>Slippery Slope (ลื่นไหล)</b>: “ถ้ายอมเรื่องนี้ เดี๋ยวจะไหลไปถึงเรื่องสุดโต่งแน่นอน”</li>
+            <li><b>False Cause (เหตุเป็นเหตุ)</b>: “เกิดเหตุ B หลัง A เสมอ → A คือสาเหตุของ B”</li>
+            <li><b>Hasty Generalization (เหมารวม)</b>: สรุปจากตัวอย่างน้อยเกินไป</li>
+            <li><b>Equivocation (กำกวมภาษา)</b>: สลับความหมายคำเดียวกันไปมา</li>
+            <li><b>Begging the Question (เอาคำตอบเป็นคำตอบ)</b>: สรุปซ้ำข้ออ้างเดิมโดยไม่มีหลักฐานเพิ่ม</li>
+          </ul>
+          <p class="note">ในไฟล์รวมแผนฯ มี “ข้อมูลเตือนความจำ” และตัวอย่างโจทย์วิเคราะห์จำนวนมาก สามารถดึงไปใช้เป็นใบงาน/ข้อสอบได้ตามบริบท</p>
+        </details>
+
+        <details>
+          <summary>4.4 เทคนิคตอบโต้แบบสุภาพ (ใช้ได้กับการเป็นนักบวช)</summary>
+          <ul>
+            <li>เริ่มด้วย “ขออนุญาตตรวจเหตุผล/หลักฐาน” ไม่เริ่มจากโจมตีตัวบุคคล</li>
+            <li>ชี้ “ส่วนที่เป็นตรรกวิบัติ” โดยใช้โครง: <b>ประโยค</b> → <b>เหตุผลที่ผิด</b> → <b>วิธีแก้</b></li>
+            <li>เสนอทางเลือก/หลักฐานที่ตรวจสอบได้ และยอมรับได้ว่า “อาจมีข้อมูลที่เรายังไม่รู้”</li>
+          </ul>
+        </details>
+      </section>
+
+      <section class="card">
+        <h2>5) เนื้อหาแกน: “ปริทรรศน์” (ตัวอย่างเพียงพอ + โยงการคิดเชิงลึก)</h2>
+        <details open>
+          <summary>5.1 ปริทรรศน์คืออะไร?</summary>
+          <p>ปริทรรศน์ (Paradox) คือข้อความ/สถานการณ์ที่ดูย้อนแย้งในตัวเอง หรือขัดกับสามัญสำนึก แม้ตั้งอยู่บนเงื่อนไขที่ดูสมเหตุสมผล และมักพาเราไปเจอ “ข้อขัดแย้ง (contradiction)” หรือข้อสรุปที่เป็นไปไม่ได้ หากยึดตามเงื่อนไขเดิมอย่างเคร่งครัด</p>
+        </details>
+
+        <details>
+          <summary>5.2 ตัวอย่างปริทรรศน์ (เลือกใช้ตามเวลา)</summary>
+          <ul>
+            <li><b>Liar Paradox</b>: “ประโยคนี้เป็นเท็จ” — ถ้าจริงก็เท็จ ถ้าเท็จก็จริง</li>
+            <li><b>Zeno’s Paradox</b>: การเคลื่อนที่/การแบ่งระยะอนันต์ — ทำไม “เหมือนจะไปไม่ถึง” แต่ในโลกจริงไปถึงได้</li>
+            <li><b>Twin Paradox</b>: ฝาแฝดเดินทางด้วยความเร็วสูงกลับมาอายุน้อยกว่า (โยงสัมพัทธภาพ)</li>
+            <li><b>Fermi Paradox</b>: ถ้ามีอารยธรรมต่างดาวมากมาย ทำไมเรายังไม่พบหลักฐานชัดเจน?</li>
+            <li><b>Grandfather Paradox (ปริทรรศน์คุณปู่)</b>: ถ้าย้อนเวลาไปฆ่าคุณปู่ก่อนมีพ่อ/แม่ แล้วตัวเราจะเกิดได้อย่างไร?</li>
+          </ul>
+          <p class="small">ครูอาจให้ผู้เรียนเลือก 1 ปริทรรศน์แล้วอธิบาย “เงื่อนไข” ที่ทำให้ย้อนแย้ง (ฝึกคิดเป็นระบบ)</p>
+        </details>
+
+        <details>
+          <summary>5.3 วิธีสอนให้เด็ก “ไม่สับสน” ระหว่างตรรกวิบัติ vs ปริทรรศน์</summary>
+          <ul>
+            <li><b>ตรรกวิบัติ</b>: เหตุผล “ผิด” เพราะก้าวกระโดด/ข้ามหลักฐาน/โครงผิด</li>
+            <li><b>ปริทรรศน์</b>: เหตุผล “ดูผิด” เพราะนิยาม/เงื่อนไขซ่อน หรือชนกันเอง — แก้ได้ด้วยการปรับนิยาม/ทำให้เงื่อนไขชัด/ใช้ทฤษฎีที่เหมาะสม</li>
+          </ul>
+        </details>
+      </section>
+
+      <section class="card">
+        <h2>6) การวัดและประเมินผล (สรุปแบบตาราง)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:26%">รายการวัด</th>
+              <th style="width:30%">วิธีการวัด</th>
+              <th style="width:28%">เครื่องมือ</th>
+              <th style="width:16%">เกณฑ์</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>ความรู้ความเข้าใจ</b><div class="small">ความหมาย/ความต่าง/ประเภท/ตัวอย่าง</div></td>
+              <td>ถาม–ตอบในชั้นเรียน + ทำแบบทดสอบก่อน/หลัง</td>
+              <td>Quiz ออนไลน์ + แบบทดสอบกระดาษ</td>
+              <td><b>≥ 60%</b></td>
+            </tr>
+            <tr>
+              <td><b>วิเคราะห์ตรรกวิบัติ</b></td>
+              <td>วิเคราะห์ข่าว/โฆษณา/ข้อความ และชี้เหตุผลที่ผิด</td>
+              <td>ใบงานวิเคราะห์เหตุผล</td>
+              <td><b>≥ 60%</b></td>
+            </tr>
+            <tr>
+              <td><b>อภิปราย/โต้วาที</b></td>
+              <td>สังเกตการตั้งเหตุผล การโต้แย้ง การรับฟัง</td>
+              <td>แบบสังเกตพฤติกรรม</td>
+              <td><b>≥ 60%</b></td>
+            </tr>
+            <tr>
+              <td><b>ใช้เทคโนโลยีตรวจสอบข้อมูล</b></td>
+              <td>ตรวจแหล่งที่มา เปรียบเทียบหลายแหล่ง อ้างอิงได้</td>
+              <td>คำถามอภิปราย + สังเกตการอ้างอิง</td>
+              <td><b>≥ 60%</b></td>
+            </tr>
+            <tr>
+              <td><b>สะท้อนความคิด</b></td>
+              <td>เชื่อมโยงกับชีวิตจริง/บทบาทนักบวช</td>
+              <td>คำถามสะท้อนคิดของครู</td>
+              <td><b>≥ 60%</b></td>
+            </tr>
+            <tr>
+              <td><b>คุณลักษณะ/พฤติกรรม</b></td>
+              <td>สังเกตความมีวินัย ใฝ่เรียนรู้ ทำงานกลุ่ม</td>
+              <td>แบบสังเกตพฤติกรรมกลุ่ม</td>
+              <td><b>ระดับดีขึ้นไป</b></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="note">หากผู้เรียนสนใจมากและทำได้ดี ครูสามารถ “ปรับแบบทดสอบหลังเรียน” ไปเป็นอัตนัยเพื่อฝึกคิดวิจารณญาณ/การเขียนแสดงความคิดเห็นได้</p>
+      </section>
+
+      <section class="card">
+        <h2>7) แหล่งอ้างอิงออนไลน์ (เผื่อครูมีเวลาเสริม)</h2>
+        <p class="note">ลิงก์ด้านล่างเป็น “แหล่งความรู้มาตรฐาน” ใช้เสริมความน่าเชื่อถือเวลาพูด/เขียนแผน</p>
+        <div class="links">
+          <div class="linkcard">
+            <div class="name">Stanford Encyclopedia of Philosophy (SEP): Logical Fallacies</div>
+            <div class="desc"><a href="https://plato.stanford.edu/" target="_blank" rel="noopener">https://plato.stanford.edu/</a> (ค้นหัวข้อ “Fallacies”)</div>
+          </div>
+          <div class="linkcard">
+            <div class="name">Internet Encyclopedia of Philosophy (IEP): Fallacies</div>
+            <div class="desc"><a href="https://iep.utm.edu/" target="_blank" rel="noopener">https://iep.utm.edu/</a> (ค้น “Fallacies”)</div>
+          </div>
+          <div class="linkcard">
+            <div class="name">Grandfather Paradox (ภาพรวมอ่านง่าย)</div>
+            <div class="desc"><a href="https://en.wikipedia.org/wiki/Grandfather_paradox" target="_blank" rel="noopener">Wikipedia: Grandfather paradox</a></div>
+          </div>
+          <div class="linkcard">
+            <div class="name">SEP: Paradoxes (ภาพรวมแนวคิด)</div>
+            <div class="desc"><a href="https://plato.stanford.edu/" target="_blank" rel="noopener">https://plato.stanford.edu/</a> (ค้น “Paradoxes” / “Self-Reference”)</div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div class="wrap">
+          <p class="note">✅ พร้อมอัปโหลดขึ้น GitHub Pages ได้ทันที (ไฟล์เดียวจบ)</p>
+        </div>
+      </footer>
+
+    </div>
+  </main>
+</body>
+</html>
